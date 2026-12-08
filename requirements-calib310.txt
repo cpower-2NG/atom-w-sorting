@@ -1,0 +1,10 @@
+# PC2 执行/手控环境（~/atom_calib_clean/.venv，Python 3.10.22）
+numpy==2.2.6
+opencv-contrib-python-headless==5.1.0.95
+pyrealsense2==2.59.2.11152
+PyYAML==6.0.4
+scipy==1.15.3
+cyclonedds==0.10.5
+rich==15.0.0
+rich-click==1.9.9
+click==8.5.1

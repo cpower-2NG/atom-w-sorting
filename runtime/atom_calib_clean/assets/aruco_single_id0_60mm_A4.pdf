@@ -1,0 +1,83 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3543 >>
+stream
+BT 0.050 g /F2 15.00 Tf 51.0236 782.3622 Td (Dobot Atom-W Single ArUco Calibration Board \(60.0 x 60.0 mm\)) Tj ET
+BT 0.150 g /F2 9.50 Tf 51.0236 758.2677 Td (PRINT SETTING: 100% / ACTUAL SIZE  \(DISABLE Fit-to-Page / Shrink-to-Margins\)  |  Paper: A4 \(210 x 297 mm\)) Tj ET
+BT 0.250 g /F1 9.00 Tf 51.0236 738.4252 Td (Spec: DICT_4X4_50  ID=0  |  Marker=60.0 mm  |  Outer Span=60.0 mm) Tj ET
+q 0.55 G 0.8504 w [6 4] 0 d 178.5827 348.6614 238.1102 238.1102 re S Q
+0.000 g 212.5984 382.6772 170.0787 170.0787 re f
+1.000 g 240.9449 496.0630 28.3465 28.3465 re f
+1.000 g 297.6378 496.0630 28.3465 28.3465 re f
+1.000 g 325.9843 496.0630 28.3465 28.3465 re f
+1.000 g 269.2913 467.7165 28.3465 28.3465 re f
+1.000 g 325.9843 467.7165 28.3465 28.3465 re f
+1.000 g 297.6378 439.3701 28.3465 28.3465 re f
+1.000 g 325.9843 439.3701 28.3465 28.3465 re f
+1.000 g 297.6378 411.0236 28.3465 28.3465 re f
+q 0.650 G 0.5669 w  384.0945 375.5906 m 395.4331 375.5906 l S Q
+q 0.650 G 0.5669 w  389.7638 369.9213 m 389.7638 381.2598 l S Q
+BT 0.350 g /F1 6.50 Tf 198.4252 358.5827 Td (ATOM-W Single ArUco DICT_4X4_50 ID=0  marker=60.0mm  span=60.0mm) Tj ET
+q 0.000 G 1.2756 w  155.9055 272.1260 m 439.3701 272.1260 l S Q
+q 0.000 G 0.9921 w  155.9055 259.3701 m 155.9055 284.8819 l S Q
+BT 0.000 g /F2 8.50 Tf 147.4016 245.1969 Td (0 mm) Tj ET
+q 0.000 G 0.9921 w  184.2520 265.0394 m 184.2520 279.2126 l S Q
+q 0.000 G 0.9921 w  212.5984 265.0394 m 212.5984 279.2126 l S Q
+q 0.000 G 0.9921 w  240.9449 265.0394 m 240.9449 279.2126 l S Q
+q 0.000 G 0.9921 w  269.2913 265.0394 m 269.2913 279.2126 l S Q
+q 0.000 G 0.9921 w  297.6378 259.3701 m 297.6378 284.8819 l S Q
+BT 0.000 g /F2 8.50 Tf 282.0472 245.1969 Td (50 mm) Tj ET
+q 0.000 G 0.9921 w  325.9843 265.0394 m 325.9843 279.2126 l S Q
+q 0.000 G 0.9921 w  354.3307 265.0394 m 354.3307 279.2126 l S Q
+q 0.000 G 0.9921 w  382.6772 265.0394 m 382.6772 279.2126 l S Q
+q 0.000 G 0.9921 w  411.0236 265.0394 m 411.0236 279.2126 l S Q
+q 0.000 G 0.9921 w  439.3701 259.3701 m 439.3701 284.8819 l S Q
+BT 0.000 g /F2 8.50 Tf 423.7795 245.1969 Td (100 mm) Tj ET
+BT 0.200 g /F1 8.50 Tf 155.9055 291.9685 Td (X-Axis Scale Verification Bar: 0 to 100 mm MUST measure 100.0 mm) Tj ET
+q 0.000 G 1.2756 w  510.2362 439.3701 m 510.2362 581.1024 l S Q
+q 0.000 G 0.9921 w  498.8976 439.3701 m 521.5748 439.3701 l S Q
+q 0.000 G 0.9921 w  504.0000 467.7165 m 516.4724 467.7165 l S Q
+q 0.000 G 0.9921 w  504.0000 496.0630 m 516.4724 496.0630 l S Q
+q 0.000 G 0.9921 w  504.0000 524.4094 m 516.4724 524.4094 l S Q
+q 0.000 G 0.9921 w  504.0000 552.7559 m 516.4724 552.7559 l S Q
+q 0.000 G 0.9921 w  498.8976 581.1024 m 521.5748 581.1024 l S Q
+BT 0.000 g /F2 8.00 Tf 496.0630 422.3622 Td (0 mm) Tj ET
+BT 0.000 g /F2 8.00 Tf 491.8110 589.6063 Td (50 mm) Tj ET
+BT 0.250 g /F1 8.00 Tf 487.5591 603.7795 Td (Y-Scale) Tj ET
+BT 0.100 g /F2 10.00 Tf 51.0236 192.7559 Td (Post-Print Checklist \(Route A2\):) Tj ET
+BT 0.200 g /F1 9.00 Tf 51.0236 172.9134 Td (1. Measure the 100.0 mm X bar, 50.0 mm Y bar, and the 60.0 mm outer black span of the Single ArUco board.) Tj ET
+BT 0.200 g /F1 9.00 Tf 51.0236 154.4882 Td (2. If your printer scaled slightly \(e.g. 99%\), pass --marker-mm and --sep-mm measured by caliper to solve-handeye.) Tj ET
+BT 0.200 g /F1 9.00 Tf 51.0236 136.0630 Td (3. Cut along the dashed border \(keep the white quiet margin!\) and glue flat onto rigid cardboard / acrylic.) Tj ET
+BT 0.200 g /F1 9.00 Tf 51.0236 117.6378 Td (4. Tape rigidly to the back of the hand / wrist so it cannot flex or shift relative to wrist_yaw_Link.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000000337 00000 n 
+0000000412 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4006
+%%EOF

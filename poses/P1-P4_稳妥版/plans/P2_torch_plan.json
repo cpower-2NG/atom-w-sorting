@@ -1,0 +1,577 @@
+{
+  "plan": "pose_show_v1",
+  "created": "2026-12-05 11:33:24",
+  "pose": "torch",
+  "title": "P2 高擎火炬",
+  "headline": "侧上举（过肩）",
+  "desc": "右臂向右侧上方举起过肩、接近头高，肘微屈，掌心朝上；纪念品被“举”到高处展示。",
+  "ok": true,
+  "units": "deg / mm",
+  "table": {
+    "z": -35.0,
+    "edge_x": 365.0
+  },
+  "state": {
+    "waist_deg": 0.8111327752632043,
+    "head_deg": [
+      1.3098253771333452,
+      20.44867198344304
+    ],
+    "left_arm_deg": [
+      4.924211221742353,
+      4.357114275334534,
+      -65.7145409104458,
+      88.22760256580571,
+      -67.66994893773959,
+      4.238398757370542,
+      -1.6903830271189457
+    ],
+    "right_arm_deg": [
+      9.956872187126168,
+      -1.7004165750096945,
+      -0.8558363633809377,
+      81.04508491764702,
+      4.17786279075672,
+      -5.743307997577792,
+      -2.7161203461039505
+    ],
+    "hips_height_mm": 503.3710569024825,
+    "hand6_deg": null,
+    "hand6_right_deg": null,
+    "hand6_left_deg": null
+  },
+  "goal": {
+    "left_arm_deg": [
+      4.924211221742353,
+      4.357114275334534,
+      -65.7145409104458,
+      88.22760256580571,
+      -67.66994893773959,
+      4.238398757370542,
+      -1.6903830271189457
+    ],
+    "right_arm_deg": [
+      -57.0,
+      17.0,
+      -21.0,
+      32.0,
+      -7.0,
+      -68.0,
+      -71.0
+    ],
+    "head_deg": [
+      -18.0,
+      2.0
+    ],
+    "left_hand6_deg": null,
+    "right_hand6_deg": [
+      135.0,
+      135.0,
+      135.0,
+      135.0,
+      25.0,
+      125.0
+    ]
+  },
+  "swing": {
+    "right": {
+      "q_deg": [
+        18.40109105630607,
+        -6.199964721022883,
+        -4.946460976356017,
+        -14.30628914643556,
+        11.642380806285848,
+        -46.24377221747963,
+        12.311222266322945
+      ],
+      "tcp": [
+        300.1697620271731,
+        -194.95473121098019,
+        329.94968959924387,
+        -5.650681988737238,
+        -42.480549204933816,
+        10.182074771618407
+      ]
+    }
+  },
+  "meta": {
+    "right": {
+      "keep": false,
+      "target": [
+        402.6,
+        -350.4,
+        463.5
+      ],
+      "rpy": [
+        90.0,
+        0.0,
+        -90.0
+      ],
+      "hand": [
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        25.0,
+        125.0
+      ],
+      "role": "火炬手",
+      "tcp": [
+        402.58092922851716,
+        -350.3656574186157,
+        463.49067817714194,
+        89.2609456368285,
+        1.1929757265821281,
+        -89.59754072109693
+      ]
+    },
+    "left": {
+      "keep": true
+    }
+  },
+  "final_check": {
+    "min_mm": 49.0,
+    "min_pair": [
+      "right_upper1",
+      "torso3"
+    ],
+    "danger": false,
+    "collision": false
+  },
+  "souvenirs": [
+    {
+      "host": "right_palm",
+      "model": "trophy",
+      "scale": 1.0
+    }
+  ],
+  "render": {
+    "closeups": [
+      "right"
+    ],
+    "palm": "up",
+    "focus": "right",
+    "sub": "右臂上举过肩；纪念品放掌心"
+  },
+  "phases": [
+    {
+      "name": "head_set",
+      "head_deg": [
+        -18.0,
+        2.0
+      ],
+      "check": {
+        "ok": true,
+        "min_mm": 60.1,
+        "pair": [
+          "right_upper1",
+          "torso2"
+        ]
+      }
+    },
+    {
+      "name": "raise_right",
+      "segments": [
+        "raise_right#1",
+        "raise_right#2"
+      ]
+    },
+    {
+      "name": "hand_right",
+      "side": "right",
+      "q6": [
+        135.0,
+        135.0,
+        135.0,
+        135.0,
+        25.0,
+        125.0
+      ],
+      "what": "火炬手 拍照手型"
+    },
+    {
+      "name": "display_right",
+      "segments": [
+        "display_right#1",
+        "display_right#2"
+      ]
+    },
+    {
+      "name": "hold",
+      "segments": []
+    },
+    {
+      "name": "return_right",
+      "segments": [
+        "return_right#1",
+        "return_right#2"
+      ]
+    },
+    {
+      "name": "hand_restore_right",
+      "side": "right",
+      "q6": null,
+      "what": "right 还原起始手型"
+    },
+    {
+      "name": "park_right",
+      "segments": [
+        "park_right#1",
+        "park_right#2"
+      ]
+    },
+    {
+      "name": "head_rest",
+      "head_deg": [
+        1.3098253771333452,
+        20.44867198344304
+      ],
+      "check": {
+        "ok": true,
+        "min_mm": 60.1,
+        "pair": [
+          "right_upper1",
+          "torso2"
+        ]
+      }
+    }
+  ],
+  "segments": [
+    {
+      "name": "raise_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        9.957,
+        -1.7,
+        -0.856,
+        81.045,
+        4.178,
+        -5.743,
+        -2.716
+      ],
+      "q1_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 60.1,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "raise_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "q1_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 64.6,
+        "self_pair": [
+          "left_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "display_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "q1_deg": [
+        -19.299,
+        5.4,
+        -12.973,
+        8.847,
+        2.321,
+        -57.122,
+        -29.344
+      ],
+      "dmax_deg": 41.66,
+      "dur_s": 10.63,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 296.2,
+        "table_viol": 0,
+        "self_min_mm": 49.9,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 41.7,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "display_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        -19.299,
+        5.4,
+        -12.973,
+        8.847,
+        2.321,
+        -57.122,
+        -29.344
+      ],
+      "q1_deg": [
+        -57.0,
+        17.0,
+        -21.0,
+        32.0,
+        -7.0,
+        -68.0,
+        -71.0
+      ],
+      "dmax_deg": 41.66,
+      "dur_s": 10.63,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 262.4,
+        "table_viol": 0,
+        "self_min_mm": 47.5,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 41.7,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "return_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        -57.0,
+        17.0,
+        -21.0,
+        32.0,
+        -7.0,
+        -68.0,
+        -71.0
+      ],
+      "q1_deg": [
+        -19.299,
+        5.4,
+        -12.973,
+        8.847,
+        2.321,
+        -57.122,
+        -29.344
+      ],
+      "dmax_deg": 41.66,
+      "dur_s": 10.63,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 262.4,
+        "table_viol": 0,
+        "self_min_mm": 47.5,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 41.7,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "return_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        -19.299,
+        5.4,
+        -12.973,
+        8.847,
+        2.321,
+        -57.122,
+        -29.344
+      ],
+      "q1_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "dmax_deg": 41.66,
+      "dur_s": 10.63,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 296.2,
+        "table_viol": 0,
+        "self_min_mm": 49.9,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 41.7,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "park_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "q1_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 64.6,
+        "self_pair": [
+          "left_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "park_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "q1_deg": [
+        9.957,
+        -1.7,
+        -0.856,
+        81.045,
+        4.178,
+        -5.743,
+        -2.716
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 60.1,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    }
+  ]
+}

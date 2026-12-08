@@ -1,0 +1,1027 @@
+{
+  "plan": "pose_show_v1",
+  "created": "2026-12-05 11:33:24",
+  "pose": "wave",
+  "title": "P4 招手迎宾",
+  "headline": "右手挥手 + 左手托盘",
+  "desc": "右手在头侧张开手掌打招呼；左手在胸前托盘，纪念品放左掌心，适合合影/迎宾。",
+  "ok": true,
+  "units": "deg / mm",
+  "table": {
+    "z": -35.0,
+    "edge_x": 365.0
+  },
+  "state": {
+    "waist_deg": 0.8111327752632043,
+    "head_deg": [
+      1.3098253771333452,
+      20.44867198344304
+    ],
+    "left_arm_deg": [
+      4.924211221742353,
+      4.357114275334534,
+      -65.7145409104458,
+      88.22760256580571,
+      -67.66994893773959,
+      4.238398757370542,
+      -1.6903830271189457
+    ],
+    "right_arm_deg": [
+      9.956872187126168,
+      -1.7004165750096945,
+      -0.8558363633809377,
+      81.04508491764702,
+      4.17786279075672,
+      -5.743307997577792,
+      -2.7161203461039505
+    ],
+    "hips_height_mm": 503.3710569024825,
+    "hand6_deg": null,
+    "hand6_right_deg": null,
+    "hand6_left_deg": null
+  },
+  "goal": {
+    "left_arm_deg": [
+      -6.4,
+      -0.6,
+      -29.6,
+      -7.6,
+      -77.6,
+      -47.5,
+      20.2
+    ],
+    "right_arm_deg": [
+      -25.0,
+      8.0,
+      -29.0,
+      4.0,
+      -101.0,
+      -27.0,
+      -73.0
+    ],
+    "head_deg": [
+      0.0,
+      4.0
+    ],
+    "left_hand6_deg": [
+      120.0,
+      120.0,
+      120.0,
+      120.0,
+      20.0,
+      130.0
+    ],
+    "right_hand6_deg": [
+      176.7,
+      176.7,
+      176.7,
+      176.7,
+      53.6,
+      165.0
+    ]
+  },
+  "swing": {
+    "right": {
+      "q_deg": [
+        18.40109105630607,
+        -6.199964721022883,
+        -4.946460976356017,
+        -14.30628914643556,
+        11.642380806285848,
+        -46.24377221747963,
+        12.311222266322945
+      ],
+      "tcp": [
+        300.1697620271731,
+        -194.95473121098019,
+        329.94968959924387,
+        -5.650681988737238,
+        -42.480549204933816,
+        10.182074771618407
+      ]
+    },
+    "left": {
+      "q_deg": [
+        -28.38232065606408,
+        50.62205835108714,
+        -37.771777643399126,
+        8.363104409038895,
+        -95.04887380220917,
+        20.31160885011546,
+        -82.64971739168969
+      ],
+      "tcp": [
+        300.27465956858543,
+        194.90645415858174,
+        329.884111873853,
+        -33.789792206113056,
+        -34.2588648130536,
+        -91.8187330712851
+      ]
+    }
+  },
+  "meta": {
+    "right": {
+      "keep": false,
+      "target": [
+        401.8,
+        -260.8,
+        426.8
+      ],
+      "rpy": [
+        -90.0,
+        -90.0,
+        0.0
+      ],
+      "hand": [
+        176.7,
+        176.7,
+        176.7,
+        176.7,
+        53.6,
+        165.0
+      ],
+      "role": "挥手",
+      "tcp": [
+        402.11033534053115,
+        -260.6891961193797,
+        426.94492231864945,
+        -57.61815529732161,
+        -89.08643420604334,
+        -32.44932679157521
+      ]
+    },
+    "left": {
+      "keep": false,
+      "target": [
+        430.0,
+        194.8,
+        269.7
+      ],
+      "rpy": [
+        -90.0,
+        0.0,
+        20.0
+      ],
+      "hand": [
+        120.0,
+        120.0,
+        120.0,
+        120.0,
+        20.0,
+        130.0
+      ],
+      "role": "托盘手",
+      "tcp": [
+        430.0161408793697,
+        194.82234200975861,
+        269.71734353623907,
+        -90.01076060167875,
+        0.0748293838802527,
+        19.971720273104985
+      ]
+    }
+  },
+  "final_check": {
+    "min_mm": 47.6,
+    "min_pair": [
+      "right_upper1",
+      "torso3"
+    ],
+    "danger": false,
+    "collision": false
+  },
+  "souvenirs": [
+    {
+      "host": "left_palm",
+      "model": "orb",
+      "scale": 1.0
+    }
+  ],
+  "render": {
+    "closeups": [
+      {
+        "view": "front",
+        "focus": "right",
+        "title": "④ 右手正前方近景（Y–Z）"
+      },
+      {
+        "view": "top",
+        "focus": "left",
+        "title": "⑤ 左手托盘近景（X–Y）"
+      },
+      {
+        "view": "iso",
+        "focus": "both",
+        "title": "⑥ 双手斜前近景"
+      }
+    ],
+    "palm": "forward",
+    "focus": "right",
+    "sub": "左手托盘放纪念品；右手张开手掌"
+  },
+  "phases": [
+    {
+      "name": "head_set",
+      "head_deg": [
+        0.0,
+        4.0
+      ],
+      "check": {
+        "ok": true,
+        "min_mm": 60.1,
+        "pair": [
+          "right_upper1",
+          "torso2"
+        ]
+      }
+    },
+    {
+      "name": "raise_right",
+      "segments": [
+        "raise_right#1",
+        "raise_right#2"
+      ]
+    },
+    {
+      "name": "hand_right",
+      "side": "right",
+      "q6": [
+        176.7,
+        176.7,
+        176.7,
+        176.7,
+        53.6,
+        165.0
+      ],
+      "what": "挥手 拍照手型"
+    },
+    {
+      "name": "display_right",
+      "segments": [
+        "display_right#1",
+        "display_right#2"
+      ]
+    },
+    {
+      "name": "raise_left",
+      "segments": [
+        "raise_left#1",
+        "raise_left#2"
+      ]
+    },
+    {
+      "name": "hand_left",
+      "side": "left",
+      "q6": [
+        120.0,
+        120.0,
+        120.0,
+        120.0,
+        20.0,
+        130.0
+      ],
+      "what": "托盘手 拍照手型"
+    },
+    {
+      "name": "display_left",
+      "segments": [
+        "display_left#1",
+        "display_left#2"
+      ]
+    },
+    {
+      "name": "hold",
+      "segments": []
+    },
+    {
+      "name": "return_left",
+      "segments": [
+        "return_left#1",
+        "return_left#2"
+      ]
+    },
+    {
+      "name": "hand_restore_left",
+      "side": "left",
+      "q6": null,
+      "what": "left 还原起始手型"
+    },
+    {
+      "name": "park_left",
+      "segments": [
+        "park_left#1",
+        "park_left#2"
+      ]
+    },
+    {
+      "name": "return_right",
+      "segments": [
+        "return_right#1",
+        "return_right#2"
+      ]
+    },
+    {
+      "name": "hand_restore_right",
+      "side": "right",
+      "q6": null,
+      "what": "right 还原起始手型"
+    },
+    {
+      "name": "park_right",
+      "segments": [
+        "park_right#1",
+        "park_right#2"
+      ]
+    },
+    {
+      "name": "head_rest",
+      "head_deg": [
+        1.3098253771333452,
+        20.44867198344304
+      ],
+      "check": {
+        "ok": true,
+        "min_mm": 60.1,
+        "pair": [
+          "right_upper1",
+          "torso2"
+        ]
+      }
+    }
+  ],
+  "segments": [
+    {
+      "name": "raise_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        9.957,
+        -1.7,
+        -0.856,
+        81.045,
+        4.178,
+        -5.743,
+        -2.716
+      ],
+      "q1_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 60.1,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "raise_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "q1_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 64.6,
+        "self_pair": [
+          "left_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "display_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "q1_deg": [
+        -3.299,
+        0.9,
+        -16.973,
+        -5.153,
+        -44.679,
+        -36.622,
+        -30.344
+      ],
+      "dmax_deg": 56.32,
+      "dur_s": 14.37,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 219.3,
+        "table_viol": 0,
+        "self_min_mm": 52.5,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 56.3,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "display_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        -3.299,
+        0.9,
+        -16.973,
+        -5.153,
+        -44.679,
+        -36.622,
+        -30.344
+      ],
+      "q1_deg": [
+        -25.0,
+        8.0,
+        -29.0,
+        4.0,
+        -101.0,
+        -27.0,
+        -73.0
+      ],
+      "dmax_deg": 56.32,
+      "dur_s": 14.37,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 239.6,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 56.3,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "raise_left#1",
+      "group": "left_arm",
+      "q0_deg": [
+        4.924,
+        4.357,
+        -65.715,
+        88.228,
+        -67.67,
+        4.238,
+        -1.69
+      ],
+      "q1_deg": [
+        -11.729,
+        27.49,
+        -51.743,
+        48.295,
+        -81.359,
+        12.275,
+        -42.17
+      ],
+      "dmax_deg": 40.48,
+      "dur_s": 10.33,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 40.5,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "raise_left#2",
+      "group": "left_arm",
+      "q0_deg": [
+        -11.729,
+        27.49,
+        -51.743,
+        48.295,
+        -81.359,
+        12.275,
+        -42.17
+      ],
+      "q1_deg": [
+        -28.382,
+        50.622,
+        -37.772,
+        8.363,
+        -95.049,
+        20.312,
+        -82.65
+      ],
+      "dmax_deg": 40.48,
+      "dur_s": 10.33,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 40.5,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "display_left#1",
+      "group": "left_arm",
+      "q0_deg": [
+        -28.382,
+        50.622,
+        -37.772,
+        8.363,
+        -95.049,
+        20.312,
+        -82.65
+      ],
+      "q1_deg": [
+        -17.391,
+        25.011,
+        -33.686,
+        0.382,
+        -86.324,
+        -13.594,
+        -31.225
+      ],
+      "dmax_deg": 51.42,
+      "dur_s": 13.12,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 200.4,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 51.4,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "display_left#2",
+      "group": "left_arm",
+      "q0_deg": [
+        -17.391,
+        25.011,
+        -33.686,
+        0.382,
+        -86.324,
+        -13.594,
+        -31.225
+      ],
+      "q1_deg": [
+        -6.4,
+        -0.6,
+        -29.6,
+        -7.6,
+        -77.6,
+        -47.5,
+        20.2
+      ],
+      "dmax_deg": 51.42,
+      "dur_s": 13.12,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 149.7,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 51.4,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "return_left#1",
+      "group": "left_arm",
+      "q0_deg": [
+        -6.4,
+        -0.6,
+        -29.6,
+        -7.6,
+        -77.6,
+        -47.5,
+        20.2
+      ],
+      "q1_deg": [
+        -17.391,
+        25.011,
+        -33.686,
+        0.382,
+        -86.324,
+        -13.594,
+        -31.225
+      ],
+      "dmax_deg": 51.42,
+      "dur_s": 13.12,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 149.7,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 51.4,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "return_left#2",
+      "group": "left_arm",
+      "q0_deg": [
+        -17.391,
+        25.011,
+        -33.686,
+        0.382,
+        -86.324,
+        -13.594,
+        -31.225
+      ],
+      "q1_deg": [
+        -28.382,
+        50.622,
+        -37.772,
+        8.363,
+        -95.049,
+        20.312,
+        -82.65
+      ],
+      "dmax_deg": 51.42,
+      "dur_s": 13.12,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 200.4,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 51.4,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "park_left#1",
+      "group": "left_arm",
+      "q0_deg": [
+        -28.382,
+        50.622,
+        -37.772,
+        8.363,
+        -95.049,
+        20.312,
+        -82.65
+      ],
+      "q1_deg": [
+        -11.729,
+        27.49,
+        -51.743,
+        46.08,
+        -81.359,
+        12.275,
+        -42.17
+      ],
+      "dmax_deg": 40.48,
+      "dur_s": 10.33,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 40.5,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "park_left#2",
+      "group": "left_arm",
+      "q0_deg": [
+        -11.729,
+        27.49,
+        -51.743,
+        46.08,
+        -81.359,
+        12.275,
+        -42.17
+      ],
+      "q1_deg": [
+        4.924,
+        4.357,
+        -65.715,
+        83.798,
+        -67.67,
+        4.238,
+        -1.69
+      ],
+      "dmax_deg": 40.48,
+      "dur_s": 10.33,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 40.5,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "return_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        -25.0,
+        8.0,
+        -29.0,
+        4.0,
+        -101.0,
+        -27.0,
+        -73.0
+      ],
+      "q1_deg": [
+        -3.299,
+        0.9,
+        -16.973,
+        -5.153,
+        -44.679,
+        -36.622,
+        -30.344
+      ],
+      "dmax_deg": 56.32,
+      "dur_s": 14.37,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 239.6,
+        "table_viol": 0,
+        "self_min_mm": 47.6,
+        "self_pair": [
+          "right_upper1",
+          "torso3"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 56.3,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "return_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        -3.299,
+        0.9,
+        -16.973,
+        -5.153,
+        -44.679,
+        -36.622,
+        -30.344
+      ],
+      "q1_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "dmax_deg": 56.32,
+      "dur_s": 14.37,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": false,
+      "check": {
+        "ok": true,
+        "table_min_mm": 219.3,
+        "table_viol": 0,
+        "self_min_mm": 52.5,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 56.3,
+        "exempt_box": false
+      }
+    },
+    {
+      "name": "park_right#1",
+      "group": "right_arm",
+      "q0_deg": [
+        18.401,
+        -6.2,
+        -4.946,
+        -14.306,
+        11.642,
+        -46.244,
+        12.311
+      ],
+      "q1_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 64.6,
+        "self_pair": [
+          "left_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    },
+    {
+      "name": "park_right#2",
+      "group": "right_arm",
+      "q0_deg": [
+        14.179,
+        -3.95,
+        -2.901,
+        33.369,
+        7.91,
+        -25.994,
+        4.798
+      ],
+      "q1_deg": [
+        9.957,
+        -1.7,
+        -0.856,
+        81.045,
+        4.178,
+        -5.743,
+        -2.716
+      ],
+      "dmax_deg": 47.68,
+      "dur_s": 12.16,
+      "holding": false,
+      "speed_deg_s": 6.0,
+      "motion_class": "fine",
+      "exempt_box": true,
+      "check": {
+        "ok": true,
+        "table_min_mm": null,
+        "table_viol": 0,
+        "self_min_mm": 60.1,
+        "self_pair": [
+          "right_upper1",
+          "torso2"
+        ],
+        "box_out": 0,
+        "limits_bad": [],
+        "step_deg": 47.7,
+        "exempt_box": true
+      }
+    }
+  ]
+}

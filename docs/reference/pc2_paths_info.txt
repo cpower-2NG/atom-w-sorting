@@ -1,0 +1,84 @@
+=== model md5 ===
+62fe7d3648ee86aeb0649896862c9357  /home/dobotpc2/vision_test/models/best_atomw.pt
+1b5c321d44de0f137fd4ff50e0195f44  /home/dobotpc2/vision_test/models/best_atomw_v2.pt
+68a9ed6c5b0580bbc7cc5e46ab51e1af  /home/dobotpc2/vision_test/models/best_atomw_v3.pt
+=== atom-w-p2 ===
+/home/dobotpc2/atom-w-p2
+/home/dobotpc2/atom-w-p2/meshes
+/home/dobotpc2/atom-w-p2/meshes/robot
+/home/dobotpc2/atom-w-p2/meshes/flange
+/home/dobotpc2/atom-w-p2/meshes/camera_bracket
+/home/dobotpc2/atom-w-p2/meshes/wheels
+/home/dobotpc2/atom-w-p2/meshes/ag95
+-rw-rw-r-- 1 dobotpc2 dobotpc2 62329 2026-12-03 15:43 /home/dobotpc2/atom-w-p2-local.urdf
+-rw-rw-r-- 1 dobotpc2 dobotpc2 61889 2026-12-03 09:52 /home/dobotpc2/atom-w-p2.urdf
+=== sdk dirs ===
+/home/dobotpc2/sdk_1120_rc/1120_rc/sdk/API:
+API.cpp
+API.h
+Get_Button_state.cpp
+Get_Button_state.h
+
+/home/dobotpc2/sdk_1120_rc/1120_rc/sdk/idl:
+amr_cmd.h
+amr_state.h
+bms_cmd.h
+bms_state.h
+clear_errors.h
+emergency_state.h
+enable_motors.h
+hands_cmd.h
+hands_state.h
+imu_state.h
+laserscan.h
+lower_cmd.h
+lower_state.h
+main_nodes_state.h
+motor_cmd.h
+motor_state.h
+odom.h
+remote_control.h
+set_fsm_id.h
+upper_cmd.h
+upper_state.h
+=== sdk python pkg in Atom env ===
+cyclonedds
+cyclonedds-0.10.5.dist-info
+cyclonedds.libs
+functorch
+hppfcl
+numpy
+numpy-1.23.5.dist-info
+numpy.libs
+opencv_contrib_python-4.1.2.30.dist-info
+opencv_python-4.1.2.30.dist-info
+pinocchio
+pyrealsense2
+pyrealsense2-2.55.1.6486.dist-info
+PyYAML-6.0.1.dist-info
+scipy
+scipy-1.10.1.dist-info
+torch
+torch-2.3.0.dist-info
+torchaudio
+torchaudio-2.3.0.dist-info
+torchgen
+torchvision
+torchvision-0.18.0.dist-info
+torchvision.libs
+typing-3.7.4.3.dist-info
+typing_extensions-4.13.2.dist-info
+typing_extensions.py
+typing.py
+ultralytics
+ultralytics-8.4.225.dist-info
+ultralytics_thop-2.2.5.dist-info
+_yaml
+yaml
+=== wheels sizes ===
+144M	/home/dobotpc2/atom_calib_clean/wheels_py310
+501M	/home/dobotpc2/atom_calib_clean/.venv
+87M	/home/dobotpc2/atom_calib_clean/python310
+7.1M	/home/dobotpc2/sdk_1120_rc.tar.xz
+560K	/home/dobotpc2/atom_calib_clean/idl_pkg
+1.7M	/home/dobotpc2/atom_sorting/docs

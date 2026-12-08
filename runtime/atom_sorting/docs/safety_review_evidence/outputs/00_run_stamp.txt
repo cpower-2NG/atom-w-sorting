@@ -1,0 +1,5 @@
+run at 2026-12-03 13:59:20
+afcb4a1e1c7cbede86ea236d36f4ce97  /home/dobotpc2/atom_sorting/atom_skill/task_planner.py
+ce93dbd275f6787393862c176ff966eb  /home/dobotpc2/pipeline_test/sorting_plan.json
+a3cc91582d81b9e8b3458fb02f2d6096  /home/dobotpc2/pipeline_test/live2_pose.json
+085cebb6e5b92737fccfb4cce7194922  /home/dobotpc2/atom_sorting/config/calibration.yaml

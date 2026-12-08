@@ -1,0 +1,12 @@
+deployed_at: 2026-12-04 18:14:11
+11662f82337aef65c41e201d0437f663  plan_task.py
+c459a49fc74720caa60fade660f6716e  task_run.py
+8656af8f6fb2109413a98fe7cca1a395  test_task_run_pure.py
+b361ff58a3568d3873de46f168b3002f  test_left_arm_pure.py
+1404e2286b26384254d83222ef110016  test_new_features.py
+32a761e09aa172050fbbcae7917564f8  sort_loop.py
+1a731651dde718d0171d87e833260e71  measure_grasp_offset.py
+0ba5cbd161f8af0efe65e8ba7dbf40b2  audit_wire_pose.py
+22dbb49fddd5c7fb445d2f434b5722eb  sim_exec.py
+1cb4a81e61a41387b44a189996616727  plan_review.py
+9fb809ab3e6d9655b57af03099b32d6f  ctrl_hold.py

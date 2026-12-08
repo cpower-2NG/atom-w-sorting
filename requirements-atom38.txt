@@ -1,0 +1,18 @@
+# PC2 规划/感知环境（~/miniforge3/envs/Atom，Python 3.8.20）
+# 这里是关键依赖的最小清单；完整快照见 docs/reference/pc2_env_info.txt
+numpy==1.23.5
+opencv-python==4.1.2.30
+opencv-contrib-python==4.1.2.30
+PyYAML==6.0.1
+scipy==1.10.1
+torch==2.3.0
+torchvision==0.18.0
+ultralytics==8.4.225
+pyrealsense2==2.55.1.6486
+cyclonedds==0.10.5
+trimesh==4.7.0
+ruckig==0.12.2
+meshcat==0.3.2
+# pinocchio / hppfcl：conda 或官方 wheel 安装，不在 pip 快照里；仅 guardrail（非主流程）需要
+# 可选：C++ 热核编译
+# ziglang

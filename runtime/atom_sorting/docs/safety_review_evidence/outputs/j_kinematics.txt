@@ -1,0 +1,69 @@
+================================================================================================
+J1  项目链 vs URDF 链（右臂）
+================================================================================================
+  项目 _chain('right_arm')  [xyz(mm), axis]:
+    0  xyz=[    0.0  -128.5   239.5] mm  axis=y  limit[-170, +170]
+    1  xyz=[    0.0   -78.0     0.0] mm  axis=x  limit[-180, +25]
+    2  xyz=[    0.0     0.0  -134.0] mm  axis=z  limit[-170, +170]
+    3  xyz=[    0.0     0.0  -131.0] mm  axis=y  limit[-50, +180]
+    4  xyz=[  145.3     0.0     0.0] mm  axis=x  limit[-170, +170]
+    5  xyz=[   53.4     0.0     0.0] mm  axis=y  limit[-90, +90]
+    6  xyz=[   85.0     0.0     0.0] mm  axis=z  limit[-90, +90]
+
+  URDF 从 body_yaw 到 right_wrist_yaw 的关节 origin（相对父连杆）:
+    body_yaw_joint                 xyz=[    0.0     0.0   183.3] mm
+    right_shoulder_pitch_joint     xyz=[    0.0  -128.5   239.5] mm
+    right_shoulder_roll_joint      xyz=[    0.0   -78.0     0.0] mm
+    right_shoulder_yaw_joint       xyz=[    0.0     0.0  -134.0] mm
+    right_elbow_pitch_joint        xyz=[    0.0     0.0  -131.0] mm
+    right_elbow_roll_joint         xyz=[  145.3     0.0     0.0] mm
+    right_wrist_pitch_joint        xyz=[   53.4     0.0     0.0] mm
+    right_wrist_yaw_joint          xyz=[   85.0     0.0     0.0] mm
+    right_shoulder_roll_joint      rpy=[  0.00  -0.00   0.00] deg
+    right_elbow_roll_joint         rpy=[ -0.00  -0.00   0.00] deg
+    right_wrist_yaw_joint          rpy=[  0.00  -0.00   0.00] deg
+
+================================================================================================
+J2  30 个随机构型：URDF 腕位 vs 项目 FK（找最佳刚体变换）
+================================================================================================
+  最佳刚体变换 URDF->项目: 平移 [ -208.8    -0.0  -509.3] mm
+                          旋转（等效轴角）0.173°
+  残差: RMS 0.01 mm  最大 0.01 mm
+  -> 残差接近 0 表示两套链只差一个固定基座变换；否则是链本身不同
+
+================================================================================================
+J3  自动胶囊拟合 + 距离查询耗时
+================================================================================================
+  连杆                                                半径mm     长mm      顶点
+  chassis_link                                     349.7   500.5
+  crus_pitch_link                                  149.3   453.5
+  thigh_pitch_link                                 173.4   533.9
+  plevis_pitch_link                                161.1   242.3
+  body_yaw_link                                    181.4   402.1
+  head_yaw_link                                     53.4    69.9
+  head_pitch_link                                  103.3   264.0
+  left_shoulder_pitch_link                          80.4   116.0
+  ... 共 43 个胶囊
+  胶囊: 43 个几何体 / 736 对   单次  0.048 ms   最小   -92.6 mm
+  200 点轨迹检查预计 0.01 s
+
+================================================================================================
+J4  胶囊 vs 网格（同一 ACM，同一位姿）
+================================================================================================
+  网格: 736 对  单次   742.3 ms  最小   +40.4 mm
+  网格最近 6 对:
+        40.4 mm  body_yaw_link_0                            left_elbow_pitch_link_0                   
+        42.1 mm  body_yaw_link_0                            left_shoulder_yaw_link_0                  
+        51.3 mm  body_yaw_link_0                            right_shoulder_yaw_link_0                 
+        55.3 mm  body_yaw_link_0                            right_elbow_pitch_link_0                  
+        68.4 mm  thigh_pitch_link_0                         left_ag95_gripper_base_link_0             
+        75.3 mm  thigh_pitch_link_0                         left_elbow_roll_link_0                    
+  胶囊最近 6 对:
+       -92.6 mm  thigh_pitch_link_0                         left_elbow_roll_link_0                    
+       -91.6 mm  thigh_pitch_link_0                         right_wrist_pitch_link_0                  
+       -79.1 mm  thigh_pitch_link_0                         left_wrist_pitch_link_0                   
+       -78.9 mm  body_yaw_link_0                            left_shoulder_yaw_link_0                  
+       -77.2 mm  thigh_pitch_link_0                         right_elbow_roll_link_0                   
+       -65.6 mm  thigh_pitch_link_0                         left_elbow_pitch_link_0                   
+
+[脚本 J 结束 · 纯计算，未触碰相机/DDS]

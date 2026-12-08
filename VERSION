@@ -1,0 +1,18 @@
+atom_w_sorting
+release: 2026-12-04
+frozen_at: 2026-12-04 23:35 CST
+source: Dobot Atom-W PC2 (192.168.8.13) 真机复测后快照
+final_real_run: 2026-12-04 23:23 dual simultaneous (natural, 6/12)
+final_cross_run: 2026-12-04 23:11 dual sequential cross-place (6/12)
+repo_commit: b3520c5
+overlay: 参赛选手文档层（docs/ 中文档 + scripts/install_on_pc2.sh + runtime/ 补全 URDF/网格/标定工具）
+revised: 2026-12-05 离线修订（机器人已移开，未上机）— 分臂抓取偏置语义、固定准备位 ready_pose_deg
+         （场景无关、直连关节）、--park ready 连续多轮不回垂位、高位起步跳过 lift_vert、
+         pre_hover 可达性修复、准备位自遮挡掩码、sdk_limits 统一执行器/保持器/规划器限位、
+         sort_loop 左臂/fast、新增 sort_loop_dual 双臂多瓶循环、task_run --settle-s。
+         离线臂运动 57→46/30.5 s（右首轮/后续）、65→49/33.4 s（左），规划 ~9→0.3 s/瓶；
+         详见 docs/12_changelog.md §1.1、docs/10_test_matrix.md §2。
+poses: 2026-12-05 三套拍照姿态（P1-P4 稳妥 / D1-D4 动态 / H1-H2 合掌大盘，poses/）
+       + runtime/atom_ctrl/pose_show.py / render_pose_show.py —— 仅离线验证（dry/sim），未上真机
+demo: docs/media/dual_arm_simultaneous_pick_place.mp4 —— 2026-12-07 真机录制，双臂同时抓放，
+      53 s，720×1280（HEVC 原片转码 H.264），见 docs/media/demo_video_poster.jpg 预览

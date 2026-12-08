@@ -1,0 +1,33 @@
+# 头部 D455 → 机器人 waist_pitch_Link 外参标定模板
+# 运行 scripts/calibrate_handeye.py 完成实机 5~6 点 3D-3D 标定后自动覆写此文件
+calibrated: false
+calibration_note: "PLACEHOLDER — run scripts/calibrate_handeye.py on real robot before grasping"
+
+# 标定时的固定观察姿态（单位 deg / mm）
+observation_pose:
+  waist_deg: 0.0
+  head_yaw_deg: 0.0
+  head_pitch_deg: 34.0
+  hips_height_mm: 560.0
+
+camera_serial: ""
+camera_resolution: [1280, 720]
+
+# T_base_cam: 4x4 齐次矩阵，将 D455 optical frame 点 (m) 变换到 waist_pitch_Link (m)
+# 几何近似初值（仅用于离线仿真/测试，严禁直接用于真机抓取！）
+# D455 optical: +X 右(-Y_base), +Y 下(-Z_base), +Z 前(+X_base)，俯角约 56 deg
+T_base_cam:
+  - [0.0,  -0.829038,  0.559193,  0.080]
+  - [-1.0,  0.0,       0.0,       0.000]
+  - [0.0,  -0.559193, -0.829038,  0.580]
+  - [0.0,   0.0,       0.0,       1.000]
+
+# 解耦后的头部连杆外参 T_head_pitch_cam（供动头/转腰时动态联动）
+T_head_pitch_cam: null
+
+# 可选极小装配微调补偿（默认全 0）
+fine_offset:
+  xyz_m: [0.0, 0.0, 0.0]
+  rpy_deg: [0.0, 0.0, 0.0]
+
+rmse_mm: null

@@ -1,0 +1,134 @@
+robot_model: ATOM-W
+hand_model: LinkerHand-O6
+head_d455:
+  serial: '254122304597'
+  resolution:
+  - 1280
+  - 720
+  fps: 30
+  depth_scale_m: 0.001
+  calibrated: true
+  calibration_rmse_mm: 7.303
+  calib_reproj_rmse_px: 2.355
+  calib_obs_waist_q_deg: 1.385
+  calib_obs_head_q_deg:
+  - -1.239
+  - 28.218
+  calib_timestamp: '2026-12-03 11:12:20'
+  mount_in_head_pitch:
+    xyz_m:
+    - 0.094089
+    - -0.002866
+    - 0.148147
+    rpy_deg:
+    - -0.7271
+    - 21.7738
+    - -1.1391
+  runtime_offset_base:
+    xyz_mm:
+    - 0.0
+    - 0.0
+    - 0.0
+    rpy_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+head_stereo:
+  device_hint: DECXIN
+  v4l2_index: 12
+  resolution:
+  - 2560
+  - 720
+  fps: 30
+  mount_in_head_pitch:
+    xyz_m:
+    - 0.085
+    - 0.0
+    - 0.055
+    rpy_deg:
+    - 0.0
+    - 25.0
+    - 0.0
+wrist_cameras:
+  left_d405:
+    serial: '260422272607'
+    resolution:
+    - 640
+    - 480
+    fps: 15
+    depth_scale_m: 0.0001
+    mount_in_wrist_yaw:
+      xyz_m:
+      - 0.02
+      - -0.02
+      - 0.04
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - -210.0
+  right_d405:
+    serial: '260422274941'
+    resolution:
+    - 640
+    - 480
+    fps: 15
+    depth_scale_m: 0.0001
+    mount_in_wrist_yaw:
+      xyz_m:
+      - 0.02
+      - 0.02
+      - 0.04
+      rpy_deg:
+      - 0.0
+      - 0.0
+      - 210.0
+tcp:
+  calibrated: false
+  calibration_rmse_mm: null
+  left_calibrated: false
+  left_rmse_mm: null
+  right_calibrated: false
+  right_rmse_mm: null
+  left:
+    xyz_mm:
+    - 160.0
+    - -35.0
+    - 0.0
+    rpy_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+  right:
+    xyz_mm:
+    - 160.0
+    - 35.0
+    - 0.0
+    rpy_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+hand_presets:
+  open:
+  - 3.05
+  - 3.05
+  - 3.05
+  - 3.05
+  - 0.92
+  - 2.85
+  pregrasp_bottle:
+  - 3.05
+  - 3.05
+  - 3.05
+  - 3.05
+  - 0.88
+  - 1.65
+  grasp_bottle:
+  - 1.35
+  - 1.35
+  - 1.35
+  - 1.35
+  - 0.25
+  - 1.65
+  smooth_hz: 20.0
+  motion_steps: 24
+  thumb_stagger_steps: 8

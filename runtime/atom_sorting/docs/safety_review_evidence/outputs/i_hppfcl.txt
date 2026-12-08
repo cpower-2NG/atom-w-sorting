@@ -1,0 +1,63 @@
+================================================================================================
+I1  加载模型与几何
+================================================================================================
+  buildModelFromUrdf : 0.00s  nq=50 njoints=39  RSS 71 MB
+  buildGeomFromUrdf  : 1.69s  43 个碰撞几何体  RSS 415 MB
+
+  几何体                                            类型               顶点       面片
+  right_camera_bracket_visual_link_0             BVHModelOBBRSS    45945    79571
+  left_camera_bracket_visual_link_0              BVHModelOBBRSS    45945    79571
+  body_yaw_link_0                                BVHModelOBBRSS    41091    80736
+  right_wrist_yaw_link_0                         BVHModelOBBRSS    11142    22380
+  left_wrist_yaw_link_0                          BVHModelOBBRSS    11142    22380
+  right_wrist_pitch_link_0                       BVHModelOBBRSS     9981    20035
+  left_wrist_pitch_link_0                        BVHModelOBBRSS     9981    20035
+  right_elbow_pitch_link_0                       BVHModelOBBRSS     9712    19508
+  left_elbow_pitch_link_0                        BVHModelOBBRSS     9712    19508
+  right_shoulder_yaw_link_0                      BVHModelOBBRSS     9665    19391
+  left_shoulder_yaw_link_0                       BVHModelOBBRSS     9665    19391
+  right_elbow_roll_link_0                        BVHModelOBBRSS     9509    19032
+  ...（共 43 个）合计顶点 327949 面片 630502   RSS 415 MB
+
+================================================================================================
+I2  URDF FK vs 项目解析 FK（相对 body_yaw 系）
+================================================================================================
+  量                        URDF(相对 body_yaw)              项目解析 FK                        差 mm
+  left_arm 腕原点             [  -48.4   243.5  -300.2]      [    5.3   248.2  -116.9]       191.0
+  left_arm 腕+170mm         [    2.0   217.7  -460.5]      [   51.3   178.3  -268.9]       201.7
+  right_arm 腕原点            [   16.1  -267.1  -300.0]      [  -41.9  -264.2  -116.7]       192.3
+  right_arm 腕+170mm        [   69.8  -245.7  -459.9]      [   29.2  -223.6  -269.7]       195.7
+
+================================================================================================
+I3  精确距离：全对全 vs 排除父子
+================================================================================================
+  全对全      对数  903  最小     +0.0 mm  <0 的对数   0  首次  971.58 ms  稳态  972.13 ms  RSS 422 MB
+  排除父子     对数  839  最小     +0.0 mm  <0 的对数   0  首次  809.84 ms  稳态  810.25 ms  RSS 422 MB
+
+================================================================================================
+I4  组员球链近似 vs 精确（同一位姿）
+================================================================================================
+  球链: level=warn      min=  57.8 mm  pair=('left_arm_upper1', 'torso2')  球数=23
+        57.8 mm  left_arm_upper1      torso2              
+        63.0 mm  left_arm_upper1      torso3              
+        66.9 mm  right_arm_upper1     torso2              
+        71.4 mm  right_arm_upper1     torso3              
+        96.0 mm  left_arm_upper2      torso1              
+  精确最近 8 对（排除父子）:
+         0.0 mm  body_yaw_link_0                            head_pitch_link_0                         
+         0.0 mm  left_ag95_gripper_finger1_finger_tip_link_0 left_ag95_gripper_finger1_finger_link_0   
+         0.0 mm  left_ag95_gripper_finger1_inner_knuckle_link_0 left_ag95_gripper_finger1_knuckle_link_0  
+         0.0 mm  left_ag95_gripper_finger2_finger_tip_link_0 left_ag95_gripper_finger2_finger_link_0   
+         0.0 mm  left_ag95_gripper_finger2_inner_knuckle_link_0 left_ag95_gripper_finger2_knuckle_link_0  
+         0.0 mm  right_ag95_gripper_finger1_finger_tip_link_0 right_ag95_gripper_finger1_finger_link_0  
+         0.0 mm  right_ag95_gripper_finger1_inner_knuckle_link_0 right_ag95_gripper_finger1_knuckle_link_0 
+         0.0 mm  right_ag95_gripper_finger2_finger_tip_link_0 right_ag95_gripper_finger2_finger_link_0  
+
+================================================================================================
+I5  人为交叉臂构型（右臂甩到左臂前方）
+================================================================================================
+  右臂 q = [60.0, 35.0, 55.0, 80.0, 0.0, -10.0, 0.0]
+  精确最近 3 对: [(0.0, 'body_yaw_0', 'head_pitch_0'), (0.0, 'body_yaw_0', 'right_shoulder_roll_0'), (0.0, 'body_yaw_0', 'right_shoulder_yaw_0')]
+  球链判定    : level=danger    min=14.5 mm  pair=('right_arm_upper1', 'torso3')
+
+[脚本 I 结束 · 纯计算，未触碰相机/DDS]

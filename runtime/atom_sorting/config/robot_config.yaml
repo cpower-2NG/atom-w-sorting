@@ -1,0 +1,100 @@
+# Dobot Atom-W 赛事统一配置文件
+# 说明：不同机器只需替换 calibration.yaml 及 end_effector.type / tcp_offset，上层分拣代码零改动
+
+robot:
+  # 固件后端: "auto" | "mit_1120" | "posctl_1200"
+  # auto 会自动扫描活跃 DDS 话题：存在 rt/posctl/state 走 posctl_1200，否则走 mit_1120
+  backend: "auto"
+  rpc_ip: "192.168.8.234"
+  algs_rpc_port: 51234
+  gcontrol_rpc_port: 51235
+  cyclonedds_uri: ""  # 留空自动查找本机 SDK 的 cyclonedds.xml
+  # 固定观察姿态（工程师建议：每次拍照前锁定头/腰姿态，绕开内部相机装配外参）
+  observation_pose:
+    waist_deg: 0.0
+    head_yaw_deg: 0.0
+    head_pitch_deg: 34.0
+    default_hips_height_mm: 560.0
+  # 安全默认速度/加速度比例 (1..100) 与关节速度上限 (deg/s)
+  safety:
+    max_speed_ratio: 30
+    max_accel_ratio: 30
+    default_speed_ratio: 20
+    default_accel_ratio: 20
+    max_joint_vel_deg_s: 45.0
+    max_step_deg: 5.0
+    hips_height_min_mm: 280.0
+    hips_height_max_mm: 660.0
+    waist_yaw_min_deg: -35.0
+    waist_yaw_max_deg: 35.0
+    # 工作空间软限位包络盒（waist_pitch_Link 基坐标系，单位 mm，针对 TCP）
+    # 注意：桌面 Z 下限与右侧墙面 Y 下限须按赛场实测填写
+    workspace_limits_mm:
+      left_arm:
+        x: [180.0, 620.0]
+        y: [-140.0, 520.0]
+        z: [-140.0, 550.0]
+      right_arm:
+        x: [180.0, 620.0]
+        y: [-520.0, 140.0]
+        z: [-140.0, 550.0]
+    table_z_margin_mm: 25.0  # TCP 最低不得低于 table_z + margin
+
+# 安全待机姿态（单位 deg）
+home_pose_deg:
+  left_arm: [20.0, 8.0, 0.0, -35.0, 0.0, -10.0, 0.0]
+  right_arm: [20.0, -8.0, 0.0, -35.0, 0.0, -10.0, 0.0]
+
+# 场景无关的"准备位/停位"（2026-12-05）：规划器 --park ready / 第一轮 prep 用它。
+# 语义：规划帧右臂 7 关节角（deg）；左臂 = S∘right = [q0,-q1,-q2,q3,-q4,q5,-q6]。
+# 选型依据（离线，hips 517/桌高 -35.5）：TCP≈(440,-300,桌+280)，肘 20.8°，手倾 31°，
+# 自碰 64 mm；垂位→准备位直连路径桌外/无障碍；篮上→准备位障碍净空 110+ mm。
+# 注意：这是相对桌面的高度；hips 510~560 内手最低点仍高出瓶顶 ≥35 mm，hips 更高时要重验。
+ready_pose_deg:
+  right_arm: [-5.7, -14.6, -8.6, 20.8, 16.9, -42.9, 11.9]
+  left_arm:  [-5.7,  14.6,  8.6, 20.8, -16.9, -42.9, -11.9]
+
+# 末端执行器配置（换手只需改 type 和 tcp_offset_m，不改业务代码）
+end_effector:
+  # 可选: "oy_rohand" | "linker_o6" | "dh_ag160"
+  type: "oy_rohand"
+  # 腕部 wrist_yaw_Link 到抓取中心 TCP 的刚体偏置 (xyz 单位 m, rpy 单位 deg, 外旋 XYZ)
+  # 理论初值依据：法兰 50.75mm + 转接 14.0mm + ROH-A001 掌心 ~105mm = 170mm
+  # 换手或实机精校后仅更新此处即可
+  tcp_offset:
+    left_arm:
+      xyz_m: [0.170, -0.035, 0.000]
+      rpy_deg: [0.0, 0.0, 0.0]
+    right_arm:
+      xyz_m: [0.170, 0.035, 0.000]
+      rpy_deg: [0.0, 0.0, 0.0]
+  # 傲意 ROH-A001 预设角度（rad，实测指序：[小指, 无名指, 中指, 食指, 拇指弯, 拇指翻]）
+  oy_rohand:
+    open_q_rad:     [3.07, 3.07, 3.07, 3.07, 0.93, 2.87]
+    pregrasp_q_rad: [3.00, 3.00, 3.00, 3.00, 0.90, 1.75]  # 拇指预对指，四指张开
+    grasp_q_rad:    [1.15, 1.15, 1.15, 1.15, 0.25, 1.75]  # 适配 Ø65mm 饮料瓶包络（实机微调）
+    smooth_steps: 25
+    step_dt_s: 0.03
+    thumb_delay_steps: 8
+  # 大寰 AG-160-95 预设（如换装夹爪时启用）
+  dh_ag160:
+    open_pos: 1.0
+    pregrasp_pos: 0.85
+    grasp_pos: 0.25
+    force: 30.0
+
+# 视觉与标定配置
+perception:
+  # 相机接入模式: "realsense"（直接独占读 D455） | "web_studio"（非侵入式复用 8899 服务）
+  mode: "realsense"
+  web_studio_url: "http://127.0.0.1:8899"
+  head_d455_serial: ""  # 留空自动按产品名枚举 D455
+  head_d455_res: [1280, 720, 30]
+  wrist_d405_res: [640, 480, 15]
+  yolo_weights: "~/vision_test/models/best_atomw_v3.pt"
+  yolo_conf: 0.30
+  # 分拣规则映射（可由赛队自定义覆写）
+  sorting_rules:
+    # 赛题规则：橙瓶->红篮，绿瓶->蓝篮；其余目标(cola_bottle/篮子)一律忽略
+    orange_bottle: "red_basket"
+    green_bottle: "blue_basket"

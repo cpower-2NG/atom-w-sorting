@@ -1,0 +1,35 @@
+# 速度档对照表（说明性；ctrl_hold.py 的常量才是实际值）
+# 改速度：改 runtime/atom_ctrl/ctrl_hold.py 的 MOVE_PEAK_* 常量 -> 重启保持器 -> 规划时传对应 --speed/--transit-speed
+profiles:
+  slow:
+    name: "6/12"
+    fine_deg_s: 6.0
+    transit_deg_s: 12.0
+    tested: "2026-12-04 单臂/双臂基线；跨放/双臂原型"
+  fast:
+    name: "8/16"
+    fine_deg_s: 8.0
+    transit_deg_s: 16.0
+    tested: "2026-12-04 单臂 84.2-87.1s；双臂 8/16 未测"
+
+holder_limits:
+  MOVE_PEAK_DEG_S: 8.0
+  MOVE_PEAK_TRANSIT_DEG_S: 16.0
+  MOVE_PEAK_ABS_DEG_S: 20.0
+  MOVE_SETTLE_DEG: 8.0
+
+planner_caps:
+  plan_task.py: 16.0
+  plan_task_fast.py: 16.0
+  plan_task_cross_shift.py: 12.0
+  plan_dual.py: 16.0  # 但 --cross-place 默认会降到 6/12
+
+gains:
+  arm_shoulder_elbow: {kp: 800, kd: 20}
+  arm_wrist: {kp: 200, kd: 1}
+  hand: {kp: 50, kd: 2}
+
+notes:
+  - "fine 8 是精动作段上限；transit 16 只用于空手高位过渡段。"
+  - "硬上限 20 是常量自检线；规划器 cap 16。"
+  - "MOVE_SETTLE_DEG=8 是接受新指令前实测与参考的最大偏差；超过要先 LB+A -> LT+RT 重锁参考。"

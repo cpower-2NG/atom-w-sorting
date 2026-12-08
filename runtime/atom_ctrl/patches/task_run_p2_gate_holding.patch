@@ -1,0 +1,30 @@
+--- a/task_run.py
++++ b/task_run.py
+@@ -126,15 +126,22 @@
+ 
+ 
+ def gate_holding(meas6, finger_q: float, contact_idx, thr=HOLD_STALL_DEG) -> tuple:
+-    """抬起/转运后仍夹着：夹住时接触的手指此刻仍被瓶挡着（实测 ≥ 目标 + thr）。"""
++    """抬起/转运后仍夹着：夹住时接触的手指**至少 2 根**此刻仍被瓶挡着（实测 ≥ 目标 + thr）。
++
++    为什么不再要求"每一根"：2026-12-04 17:00 真机四指曾被挡在 107.8/111.2/102.5/109.9°，
++    短抬后第 0 指回到 74.7°、其余三指仍 100~109°，瓶子实际还在手里；旧判据任一指松脱就中止，
++    属于单指误报（P2）。改为与 gate_grasp 的 min_finger_contact=2 一致。
++    """
+     if meas6 is None:
+         return False, "读不到手状态"
+     if not contact_idx:
+         return False, "没有接触手指记录"
+-    for i in contact_idx:
+-        if float(meas6[i]) < finger_q + thr:
+-            return False, "第 %d 指已合到 %.1f°（目标 %.0f°+%.0f°）：瓶已滑出" % (i, float(meas6[i]), finger_q, thr)
+-    return True, "仍夹着 %s" % [round(float(v), 1) for v in meas6[:4]]
++    blocked = [i for i in contact_idx if float(meas6[i]) >= finger_q + thr]
++    if len(blocked) < 2:
++        return False, "被挡手指 %d 根 <2（接触记录 %s，实测 %s）：瓶已滑出" % (
++            len(blocked), list(contact_idx), [round(float(v), 1) for v in meas6[:4]])
++    return True, "仍夹着：被挡 %d/%d 指 %s" % (
++        len(blocked), len(contact_idx), [round(float(v), 1) for v in meas6[:4]])
+ 
+ 
+ def gate_grasp_pose(xw, yw, zt, xw_ref=205.0, yw_ref=35.0) -> tuple:

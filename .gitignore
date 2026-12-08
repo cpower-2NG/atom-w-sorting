@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# 运行时产物
+logs/
+plans/
+out/
+deploy_logs/
+*.log
+*.jsonl
+!samples/**/*.json
+
+# 临时/测试
+.testhome/
+tmp/
+*.tgz
+*.tar.gz
+*.zip
+*.so
+*.dll
+!runtime/atom_ctrl/cpp/build/fast_kernels.dll
+
+# 环境
+.venv/
+venv/
+env/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# 大型模型（本仓库有意带 v3；其余权重不提交）
+runtime/vision_test/models/best_atomw.pt
+runtime/vision_test/models/best_atomw_v2.pt
+
+# 姿态包内保留 plans/ 与 logs/（离线验证证据）
+!poses/**/
+!poses/**/plans/**
+!poses/**/logs/**
+!poses/**/*.log
+!poses/**/*.json

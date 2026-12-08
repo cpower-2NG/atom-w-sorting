@@ -1,0 +1,41 @@
+================================================================================================
+K1  凸包替换（每个连杆一个凸包）
+================================================================================================
+  构建 1.3s  原始顶点合计 1891506 -> 凸包顶点合计 35395
+  凸包体积膨胀最大的 5 个连杆：
+    left_elbow_roll_link                           -0 cm3 ->      0 cm3  (x521553.16)
+    right_elbow_roll_link                          -0 cm3 ->      0 cm3  (x521553.16)
+    right_shoulder_roll_link                        0 cm3 ->      0 cm3  (x7.06)
+    left_shoulder_roll_link                         0 cm3 ->      0 cm3  (x7.06)
+    right_shoulder_yaw_link                         0 cm3 ->      0 cm3  (x6.52)
+
+================================================================================================
+K2  距离查询：凸包 vs 网格（同一 ACM）
+================================================================================================
+  凸包: 731 对  最小 -66698.9 mm  单次  8.843 ms  200 点预计 1.77 s
+  网格: 731 对  最小   +40.4 mm  单次  709.1 ms
+  网格最近 5 对：
+        40.4 mm  body_yaw_link_0                          left_elbow_pitch_link_0                 
+        42.1 mm  body_yaw_link_0                          left_shoulder_yaw_link_0                
+        51.3 mm  body_yaw_link_0                          right_shoulder_yaw_link_0               
+        55.3 mm  body_yaw_link_0                          right_elbow_pitch_link_0                
+        68.4 mm  thigh_pitch_link_0                       left_ag95_gripper_base_link_0           
+  凸包最近 5 对：
+     -66698.9 mm  left_ag95_gripper_base_link_0            right_ag95_gripper_base_link_0          
+     -45428.9 mm  left_ag95_gripper_finger2_inner_knuckle_link_0 right_ag95_gripper_base_link_0          
+     -45359.0 mm  left_ag95_gripper_base_link_0            right_ag95_gripper_finger1_inner_knuckle_link_0
+     -44725.1 mm  left_ag95_gripper_base_link_0            right_ag95_gripper_finger1_finger_link_0
+     -44601.9 mm  left_ag95_gripper_finger2_finger_link_0  right_ag95_gripper_base_link_0          
+  -> 凸包最小距离应 <= 网格（保守），差值为包络保守量
+
+================================================================================================
+K3  加入桌面 box（基座系 z=-48.6mm，900x1200x30mm，中心 x=+450）
+================================================================================================
+Traceback (most recent call last):
+  File "audit_k_hull.py", line 173, in <module>
+    geom_ht.addCollisionPair(pin.CollisionPair(i, tbl_id))
+Boost.Python.ArgumentError: Python argument types in
+    CollisionPair.__init__(CollisionPair, tuple, int)
+did not match C++ signature:
+    __init__(_object* self, unsigned long index1, unsigned long index2)
+    __init__(_object* self)
